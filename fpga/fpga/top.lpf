@@ -1,0 +1,47 @@
+# Fpga to Master Pico wiring
+#   Pmod5 D6 — spi_clk  -> master GPIO 18 (SCK)
+#   Pmod5 D7 — spi_cs_n -> master GPIO 21 / pin 27 (CS_FPGA)
+#   Pmod5 D8 — spi_mosi -> master GPIO 19 (MOSI)
+#   Pmod5 C5 — led0
+#   Pmod5 C6 — led1
+#   Pmod5 C7 — led2
+#   Pmod5 C8 — led3
+#   P5 GND
+
+# System clock 
+LOCATE COMP "clk" SITE "P6";
+INPUT PORT "clk" IO_TYPE=LVCMOS33;
+FREQUENCY PORT "clk" 12.000000 MHZ;
+
+# onboard LEDs=
+LOCATE COMP "led_r" SITE "B11";
+IOBUF PORT "led_r" IO_TYPE=LVCMOS33;
+
+LOCATE COMP "led_g" SITE "A11";
+IOBUF PORT "led_g" IO_TYPE=LVCMOS33;
+
+LOCATE COMP "led_b" SITE "A12";
+IOBUF PORT "led_b" IO_TYPE=LVCMOS33;
+
+# SPI inputs
+LOCATE COMP "spi_clk"  SITE "D6";
+INPUT PORT "spi_clk"  IO_TYPE=LVCMOS33;
+
+LOCATE COMP "spi_cs_n" SITE "D7";
+INPUT PORT "spi_cs_n" IO_TYPE=LVCMOS33;
+
+LOCATE COMP "spi_mosi" SITE "D8";
+INPUT PORT "spi_mosi" IO_TYPE=LVCMOS33;
+
+# Outputs for LED
+LOCATE COMP "led0" SITE "C5";
+IOBUF PORT "led0" IO_TYPE=LVCMOS33;
+
+LOCATE COMP "led1" SITE "C6";
+IOBUF PORT "led1" IO_TYPE=LVCMOS33;
+
+LOCATE COMP "led2" SITE "C7";
+IOBUF PORT "led2" IO_TYPE=LVCMOS33;
+
+LOCATE COMP "led3" SITE "C8";
+IOBUF PORT "led3" IO_TYPE=LVCMOS33;
